@@ -1,1 +1,65 @@
+<!DOCTYPE html><html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RED ALERT</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: #a00000;
+  color: white;
+  font-family: Arial, sans-serif;
+  text-align: center;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.box { padding: 25px; width: 100%; }
+h1 { font-size: 38px; }
+input, button {
+  padding: 14px;
+  font-size: 20px;
+  margin: 8px;
+  border: none;
+  border-radius: 8px;
+}
+button { background: white; color: darkred; }
+#lock { display: none; }
+#message { margin-top: 15px; }
+</style>
+</head>
+<body>
+<div class="box">
+  <div id="intro">
+    <h1>ТЕБЯ ЗАМЕТИЛИ</h1>
+    <p>ВНИМАНИЕ</p>
+  </div>  <div id="lock" style="display:none">
+    <h1>RED ALERT</h1>
+    <h2>Введи код разблокировки</h2>
+    <input id="pass" type="password" placeholder="Код">
+    <br>
+    <button onclick="check()">РАЗБЛОКИРОВАТЬ</button>
+    <p id="message"></p>
+  </div>
+</div><script>
+setTimeout(() => {
+  document.getElementById("intro").style.display = "none";
+  document.getElementById("lock").style.display = "block";
+}, 5000);
 
+function check() {
+  const password = document.getElementById("pass").value;
+  const message = document.getElementById("message");
+
+  if (password === "5466") {
+    document.body.style.background = "green";
+    document.querySelector(".box").innerHTML =
+      "<h1>ДОСТУП ВОССТАНОВЛЕН</h1>";
+  } else {
+    message.textContent = "НЕВЕРНЫЙ КОД!";
+  }
+}
+</script></body>
+</html>
